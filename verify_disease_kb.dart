@@ -150,6 +150,9 @@ void main() {
     if (((j['differential'] as List?) ?? const []).length < 2) bad('differential < 2');
     if (((j['furtherExams'] as List?) ?? const []).length < 3) bad('furtherExams < 3');
     if (((j['seeDoctor'] as List?) ?? const []).length < 3) bad('seeDoctor < 3');
+    // 全库强制：临床表现 / 诊断标准（v59+ 补片后每条都应具备）
+    if (e.clinical.length < 2) bad('clinical < 2');
+    if (e.diagnostic.length < 2) bad('diagnostic < 2');
     if (e.advice.length < 3) bad('advice < 3');
     for (final a in e.advice) {
       final m = a as Map<String, dynamic>;
